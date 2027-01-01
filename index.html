@@ -1,0 +1,256 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TA | الملف التعريفي الشخصي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Cairo & Plus Jakarta Sans Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        sand: '#EFECE6',
+                        ink: '#121212',
+                        mutedInk: '#646464',
+                        darkBg: '#0E0E0F',
+                        darkCard: '#171719',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        .reveal {
+            animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ta-card {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ta-card:hover {
+            transform: translateY(-3px);
+        }
+        /* تأثير بسيط على الشعار */
+        .logo-container svg {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .logo-container:hover svg {
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+<body class="bg-cream text-ink dark:bg-darkBg dark:text-cream min-h-screen flex flex-col selection:bg-ink selection:text-cream dark:selection:bg-cream dark:selection:text-ink">
+
+    <!-- إشعار Toast -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-ink text-cream dark:bg-cream dark:text-ink text-xs font-bold shadow-2xl flex items-center gap-2">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMsg">تم النسخ بنجاح</span>
+    </div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="w-full max-w-4xl mx-auto px-5 py-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <!-- أيقونة الشعار المصغرة -->
+            <div class="w-10 h-10 rounded-xl bg-ink text-cream dark:bg-cream dark:text-ink flex items-center justify-center font-display font-extrabold text-sm tracking-tighter shadow-sm">
+                TA
+            </div>
+            <span class="text-xs font-bold tracking-widest uppercase text-mutedInk dark:text-neutral-400">Personal Identity</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- زر تبديل الثيم (فاتح / داكن) -->
+            <button onclick="toggleTheme()" title="تبديل المظهر" class="w-9 h-9 rounded-xl border border-ink/15 dark:border-white/15 hover:bg-ink/5 dark:hover:bg-white/10 flex items-center justify-center transition">
+                <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-5 pb-16 space-y-12">
+
+        <!-- القسم الأول: البطاقة التعريفية الرئيسية مع شعار TA -->
+        <section class="reveal flex flex-col items-center text-center pt-4 space-y-6">
+            <!-- حاوية شعار TA المتطابق مع الهوية -->
+            <div class="logo-container w-36 h-36 sm:w-44 sm:h-44 rounded-[2rem] bg-sand/70 dark:bg-darkCard border border-ink/10 dark:border-white/10 shadow-xl shadow-black/5 flex items-center justify-center p-5">
+                <!-- رسم SVG أنيق ومتداخل لحرفي T و A يعكس الشعار المرفق -->
+                <svg viewBox="0 0 220 170" class="w-full h-full fill-none stroke-current text-ink dark:text-cream" stroke-linecap="butt" stroke-linejoin="round">
+                    <!-- حرف T بخطوط متوازية -->
+                    <path d="M22 36 H108" stroke-width="11"/>
+                    <path d="M22 50 H98" stroke-width="5"/>
+                    <path d="M62 36 V118" stroke-width="11"/>
+                    <path d="M74 50 V118" stroke-width="5"/>
+                    <!-- القوس المتداخل الذي يربط بين T و A -->
+                    <path d="M44 76 C22 108, 42 146, 78 142 C104 139, 118 112, 134 78" stroke-width="11"/>
+                    <path d="M51 86 C36 108, 50 132, 76 130" stroke-width="4.5"/>
+                    <!-- حرف A المزدوج المتداخل -->
+                    <path d="M98 118 L138 40 C142 32, 152 32, 156 40 L196 136" stroke-width="11"/>
+                    <path d="M112 114 L145 50 L178 130" stroke-width="4.5"/>
+                    <!-- الخط القطري المتشابك (إنفينيتي) بين T و A -->
+                    <path d="M78 78 L164 134" stroke-width="11"/>
+                    <path d="M88 73 L166 122" stroke-width="4"/>
+                </svg>
+            </div>
+
+            <!-- الاسم والتخصص -->
+            <div class="space-y-2 max-w-xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand dark:bg-darkCard border border-ink/10 dark:border-white/10 text-[11px] font-bold text-mutedInk dark:text-neutral-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="profileBadge">متاح للمشاريع والتعاون</span>
+                </div>
+                <h1 id="profileName" class="text-3xl sm:text-5xl font-black tracking-tight">تايها — TA</h1>
+                <p id="profileRole" class="text-base sm:text-lg font-bold text-mutedInk dark:text-neutral-400">
+                    مبدع رقمي ومطور تطبيقات وذكاء اصطناعي — ضمن تيم <span class="font-display font-extrabold text-ink dark:text-cream">xteam</span>
+                </p>
+                <p id="profileBio" class="text-sm sm:text-base text-mutedInk dark:text-neutral-300 leading-relaxed pt-2">
+                    أجمع بين التصميم البسيط والبرمجة الحديثة لبناء تجارب رقمية سريعة، أنيقة، ومبتكرة تترك أثراً حقيقياً.
+                </p>
+            </div>
+
+            <!-- أزرار الإجراءات السريعة -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a id="ctaContact" href="#contact" class="px-7 py-3 rounded-2xl bg-ink text-cream dark:bg-cream dark:text-ink font-extrabold text-sm shadow-lg hover:opacity-90 active:scale-95 transition flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>تواصل معي</span>
+                </a>
+                <button onclick="copyProfileInfo()" class="px-6 py-3 rounded-2xl bg-sand dark:bg-darkCard border border-ink/10 dark:border-white/10 font-bold text-sm hover:border-ink/40 dark:hover:border-white/40 active:scale-95 transition flex items-center gap-2">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ بطاقة التعريف</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- القسم الثاني: أبرز المهارات والخدمات -->
+        <section class="space-y-5">
+            <div class="flex items-center justify-between border-b border-ink/10 dark:border-white/10 pb-3">
+                <h2 class="text-lg font-black">ماذا أقدم؟</h2>
+                <span class="text-xs font-display font-bold text-mutedInk dark:text-neutral-500">01 — SERVICES</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="ta-card p-6 rounded-3xl bg-white/70 dark:bg-darkCard border border-ink/10 dark:border-white/10 space-y-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sand dark:bg-white/10 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-extrabold text-base">تطوير الويب والتطبيقات</h3>
+                    <p class="text-xs text-mutedInk dark:text-neutral-400 leading-relaxed">
+                        بناء مواقع وتطبيقات تفاعلية متجاوبة مع جميع الشاشات بأعلى جودة وأداء.
+                    </p>
+                </div>
+                <div class="ta-card p-6 rounded-3xl bg-white/70 dark:bg-darkCard border border-ink/10 dark:border-white/10 space-y-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sand dark:bg-white/10 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-extrabold text-base">أدوات الذكاء الاصطناعي</h3>
+                    <p class="text-xs text-mutedInk dark:text-neutral-400 leading-relaxed">
+                        تصميم ودمج مساعدات ذكية ومنصات AI متكاملة تسهّل العمل وتضاعف الإنتاجية.
+                    </p>
+                </div>
+                <div class="ta-card p-6 rounded-3xl bg-white/70 dark:bg-darkCard border border-ink/10 dark:border-white/10 space-y-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sand dark:bg-white/10 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="font-extrabold text-base">الهوية البصرية والتصميم</h3>
+                    <p class="text-xs text-mutedInk dark:text-neutral-400 leading-relaxed">
+                        ابتكار واجهات مستخدم مينيمالست وشعارات تعبّر عن شخصية المشروع بوضوح.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الثالث: روابط التواصل الاجتماعي -->
+        <section id="contact" class="space-y-5">
+            <div class="flex items-center justify-between border-b border-ink/10 dark:border-white/10 pb-3">
+                <h2 class="text-lg font-black">تواصل معي</h2>
+                <span class="text-xs font-display font-bold text-mutedInk dark:text-neutral-500">02 — CONNECT</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <a id="linkWhatsapp" href="https://wa.me/201028316330" target="_blank" class="ta-card p-4 rounded-2xl bg-white/70 dark:bg-darkCard border border-ink/10 dark:border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold">واتساب</div>
+                            <div id="textWhatsapp" class="text-xs text-mutedInk dark:text-neutral-400" dir="ltr">+20 102 831 6330</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-left text-xs text-mutedInk"></i>
+                </a>
+
+                <a id="linkTelegram" href="https://t.me/taeha2" target="_blank" class="ta-card p-4 rounded-2xl bg-white/70 dark:bg-darkCard border border-ink/10 dark:border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold">تيليجرام</div>
+                            <div id="textTelegram" class="text-xs text-mutedInk dark:text-neutral-400" dir="ltr">@taeha2</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-left text-xs text-mutedInk"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="w-full border-t border-ink/10 dark:border-white/10 py-6 text-center text-xs text-mutedInk dark:text-neutral-500 font-semibold">
+        © 2027 <span class="font-display font-extrabold text-ink dark:text-cream">TA</span> · ضمن تيم <span class="font-display font-extrabold text-ink dark:text-cream">xteam</span> — جميع الحقوق محفوظة
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+        }
+
+        function copyProfileInfo() {
+            const name = document.getElementById('profileName').textContent;
+            const role = document.getElementById('profileRole').textContent.trim();
+            const whatsapp = document.getElementById('textWhatsapp').textContent;
+            const telegram = document.getElementById('textTelegram').textContent;
+            const text = `${name}\n${role}\nواتساب: ${whatsapp}\nتيليجرام: ${telegram}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('تم نسخ بطاقة التعريف بنجاح');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+    </script>
+</body>
+</html>
+```
